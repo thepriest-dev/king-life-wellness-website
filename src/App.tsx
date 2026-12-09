@@ -1,5 +1,5 @@
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import StaffLogin from "./StaffLogin";
 import { services } from "./data/services";
 import "./App.css";
@@ -11,20 +11,42 @@ function App() {
   const [submitted, setSubmitted] = useState(false);
   const [showStaffLogin, setShowStaffLogin] = useState(false);
 
+  // HANDLE PHONE AND BROWSER BACK BUTTON
+  useEffect(() => {
+    const handlePopState = (event: PopStateEvent) => {
+      setShowStaffLogin(Boolean(event.state?.klwStaffLogin));
+      window.scrollTo(0, 0);
+    };
+
+    window.addEventListener("popstate", handlePopState);
+
+    return () => {
+      window.removeEventListener("popstate", handlePopState);
+    };
+  }, []);
+
   const closeMenu = () => setMenuOpen(false);
 
+  // OPEN STAFF PORTAL AND CREATE A BROWSER HISTORY ENTRY
   const openStaffLogin = () => {
     closeMenu();
+
+    window.history.pushState(
+      { ...window.history.state, klwStaffLogin: true },
+      "",
+      window.location.href
+    );
+
     setShowStaffLogin(true);
     window.scrollTo(0, 0);
   };
 
+  // STAFF PORTAL
   if (showStaffLogin) {
     return (
       <StaffLogin
         onBack={() => {
-          setShowStaffLogin(false);
-          window.scrollTo(0, 0);
+          window.history.back();
         }}
       />
     );
@@ -32,51 +54,48 @@ function App() {
 
   return (
     <div className="website">
-      
 
+      {/* KLW PARENT COMPANY GOLDEN ANNIVERSARY */}
+      <div className="anniversary-banner">
+        <div className="anniversary-glow" />
 
+        <div className="anniversary-sparkle sparkle-one">✦</div>
+        <div className="anniversary-sparkle sparkle-two">✧</div>
+        <div className="anniversary-sparkle sparkle-three">✦</div>
+        <div className="anniversary-sparkle sparkle-four">✧</div>
 
-{/* KLW PARENT COMPANY GOLDEN ANNIVERSARY */}
-<div className="anniversary-banner">
-  <div className="anniversary-glow" />
+        <div className="anniversary-inner">
 
-  <div className="anniversary-sparkle sparkle-one">✦</div>
-  <div className="anniversary-sparkle sparkle-two">✧</div>
-  <div className="anniversary-sparkle sparkle-three">✦</div>
-  <div className="anniversary-sparkle sparkle-four">✧</div>
+          <div className="anniversary-emblem">
+            <div className="anniversary-emblem-ring">
+              <span className="anniversary-number">50</span>
+              <span className="anniversary-years">GOLDEN YEARS</span>
+              <span className="anniversary-dates">1976 – 2026</span>
+            </div>
+          </div>
 
-  <div className="anniversary-inner">
+          <div className="anniversary-copy">
+            <span className="anniversary-kicker">
+              A MILESTONE WORTH CELEBRATING
+            </span>
 
-    <div className="anniversary-emblem">
-      <div className="anniversary-emblem-ring">
-        <span className="anniversary-number">50</span>
-        <span className="anniversary-years">GOLDEN YEARS</span>
-        <span className="anniversary-dates">1976 – 2026</span>
+            <strong>
+              Celebrating 50 Years of Active Service
+            </strong>
+
+            <span className="anniversary-subtitle">
+              Honouring five decades of service by our Canadian parent company.
+            </span>
+          </div>
+
+          <div className="anniversary-signoff">
+            <span className="anniversary-signoff-line" />
+            <span>A LEGACY OF CARE</span>
+            <span className="anniversary-star">✦</span>
+          </div>
+
+        </div>
       </div>
-    </div>
-
-    <div className="anniversary-copy">
-      <span className="anniversary-kicker">
-        A MILESTONE WORTH CELEBRATING
-      </span>
-
-      <strong>
-        Celebrating 50 Years of Active Service
-      </strong>
-
-      <span className="anniversary-subtitle">
-        Honouring five decades of service by our Canadian parent company.
-      </span>
-    </div>
-
-    <div className="anniversary-signoff">
-      <span className="anniversary-signoff-line" />
-      <span>A LEGACY OF CARE</span>
-      <span className="anniversary-star">✦</span>
-    </div>
-
-  </div>
-</div>
 
       {/* NAVIGATION */}
       <header className="header">
@@ -107,6 +126,7 @@ function App() {
             <a href="#contact" className="nav-cta" onClick={closeMenu}>
               Let's Talk <Arrow />
             </a>
+
             <button
               type="button"
               className="nav-staff-login"
@@ -119,6 +139,7 @@ function App() {
       </header>
 
       <main>
+
         {/* HERO */}
         <section className="hero hero-clean" id="home">
           <div className="hero-clean-content">
@@ -156,14 +177,14 @@ function App() {
               src="https://images.unsplash.com/photo-1511895426328-dc8714191300?auto=format&fit=crop&w=1200&q=85"
               alt="Family spending quality time together"
             />
+
             <div className="hero-clean-image-caption">
-  <span>OUR COMMITMENT</span>
-  <strong>Putting people at the heart of everything we do.</strong>
-</div>
+              <span>OUR COMMITMENT</span>
+              <strong>Putting people at the heart of everything we do.</strong>
+            </div>
           </div>
         </section>
 
-        
         {/* ABOUT */}
         <section className="about-section" id="about">
           <div className="about-decoration about-decoration-one">K</div>
@@ -328,7 +349,6 @@ function App() {
 
           </div>
         </section>
-
 
         {/* SERVICES */}
         <section className="services-section" id="services">
@@ -604,65 +624,66 @@ function App() {
             </div>
           </div>
         </section>
+
       </main>
 
-      
-{/* FOOTER */}
-<footer className="footer">
-  <div className="container footer-container">
+      {/* FOOTER */}
+      <footer className="footer">
+        <div className="container footer-container">
 
-    <div className="footer-brand">
-      <a href="#home" className="logo">
-        <span className="logo-mark">KLW</span>
-        <span className="logo-text">
-          <strong>KING'S LIFE</strong>
-          <small>WELLNESS</small>
-        </span>
-      </a>
+          <div className="footer-brand">
+            <a href="#home" className="logo">
+              <span className="logo-mark">KLW</span>
+              <span className="logo-text">
+                <strong>KING'S LIFE</strong>
+                <small>WELLNESS</small>
+              </span>
+            </a>
 
-      <p>
-        Compassionate care and dependable logistics and transportation
-        services, with people at the heart of what we do.
-      </p>
+            <p>
+              Compassionate care and dependable logistics and transportation
+              services, with people at the heart of what we do.
+            </p>
+          </div>
+
+          <div className="footer-links">
+            <h4>Explore</h4>
+            <a href="#home">Home</a>
+            <a href="#about">About Us</a>
+            <a href="#services">Our Services</a>
+            <a href="#why-us">Why KLW</a>
+          </div>
+
+          <div className="footer-links">
+            <h4>Our Services</h4>
+            <a href="#services">Respite Care</a>
+            <a href="#services">Specialised Childcare</a>
+            <a href="#services">General Logistics</a>
+            <a href="#services">Passenger Transportation</a>
+          </div>
+
+          <div className="footer-links">
+            <h4>Get in Touch</h4>
+            <a href="#contact">Contact Us</a>
+            <button type="button" onClick={openStaffLogin}>
+              Staff Login
+            </button>
+          </div>
+
+        </div>
+
+        <div className="footer-bottom">
+          <div className="container">
+            <span>
+              © {new Date().getFullYear()} King's Life Wellness. All rights reserved.
+            </span>
+            <span>Care • Logistics • Transportation</span>
+          </div>
+        </div>
+      </footer>
+
     </div>
-
-    <div className="footer-links">
-      <h4>Explore</h4>
-      <a href="#home">Home</a>
-      <a href="#about">About Us</a>
-      <a href="#services">Our Services</a>
-      <a href="#why-us">Why KLW</a>
-    </div>
-
-    <div className="footer-links">
-      <h4>Our Services</h4>
-      <a href="#services">Respite Care</a>
-      <a href="#services">Specialised Childcare</a>
-      <a href="#services">General Logistics</a>
-      <a href="#services">Passenger Transportation</a>
-    </div>
-
-    <div className="footer-links">
-      <h4>Get in Touch</h4>
-      <a href="#contact">Contact Us</a>
-      <button type="button" onClick={openStaffLogin}>
-        Staff Login
-      </button>
-    </div>
-
-  </div>
-
-  <div className="footer-bottom">
-    <div className="container">
-      <span>
-        © {new Date().getFullYear()} King's Life Wellness. All rights reserved.
-      </span>
-      <span>Care • Logistics • Transportation</span>
-    </div>
-  </div>
-</footer>
-</div>
-);
+  );
 }
 
 export default App;
