@@ -17,8 +17,6 @@
     linear-gradient(135deg, #fbf8fc 0%, #f2eaf7 100%);
 }
 
-/* BACKGROUND GLOW */
-
 .hero.hero-clean::before {
   content: "";
   position: absolute;
@@ -198,6 +196,8 @@
   animation: heroCaptionReveal 0.9s ease 0.8s both;
 }
 
+/* CAPTION TEXT */
+
 .hero-clean-image-caption span {
   display: block;
   margin: 0;
@@ -225,7 +225,6 @@
     opacity: 0;
     transform: translateY(22px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -237,7 +236,6 @@
     opacity: 0;
     transform: translateX(-25px);
   }
-
   to {
     opacity: 1;
     transform: translateX(0);
@@ -249,7 +247,6 @@
     opacity: 0;
     transform: translateX(30px) scale(0.97);
   }
-
   to {
     opacity: 1;
     transform: translateX(0) scale(1);
@@ -261,7 +258,6 @@
     opacity: 0;
     transform: translateY(15px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -273,7 +269,6 @@
     opacity: 0.55;
     transform: scale(0.9);
   }
-
   to {
     opacity: 1;
     transform: scale(1.15);
@@ -310,8 +305,8 @@
   .hero.hero-clean {
     min-height: auto;
     grid-template-columns: minmax(0, 1fr);
-    gap: 28px;
-    padding: 52px 5% 42px;
+    gap: 34px;
+    padding: 65px 5% 55px;
   }
 
   .hero-clean-content {
@@ -319,45 +314,46 @@
   }
 
   .hero-clean-eyebrow {
-    margin-bottom: 15px;
+    margin-bottom: 19px;
     font-size: 10px;
     letter-spacing: 1.5px;
   }
 
   .hero-clean h1 {
-    margin-bottom: 17px;
-    font-size: clamp(34px, 8.5vw, 46px);
-    line-height: 1.12;
+    margin-bottom: 22px;
+    font-size: clamp(36px, 9vw, 46px);
+    line-height: 1.16;
     letter-spacing: -1.2px;
   }
 
   .hero-clean-content p {
-    font-size: 14px;
-    line-height: 1.7;
+    font-size: 15px;
+    line-height: 1.8;
   }
 
   .hero-clean-actions {
-    gap: 10px;
-    margin-top: 22px;
+    gap: 12px;
+    margin-top: 28px;
   }
 
   .hero-clean-actions a {
-    min-height: 44px;
-    padding: 0 17px;
-    font-size: 12px;
+    min-height: 48px;
+    padding: 0 19px;
+    font-size: 13px;
   }
 
   .hero-clean-note {
-    margin-top: 18px;
-    font-size: 10px;
+    margin-top: 23px;
+    font-size: 11px;
+    line-height: 1.6;
   }
 
   .hero-clean-image {
     width: 100%;
-    min-height: 270px;
-    height: 270px;
+    height: 310px;
+    min-height: 310px;
     border-width: 6px;
-    border-radius: 23px;
+    border-radius: 25px;
   }
 
   .hero-clean-image img {
@@ -368,12 +364,12 @@
   }
 
   .hero-clean-image-caption {
-    right: 10px;
-    bottom: 10px;
-    left: 10px;
-    gap: 4px;
-    padding: 11px 14px;
-    border-radius: 13px;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    gap: 6px;
+    padding: 14px 16px;
+    border-radius: 15px;
   }
 
   .hero-clean-image-caption span {
@@ -382,8 +378,8 @@
   }
 
   .hero-clean-image-caption strong {
-    font-size: 12px;
-    line-height: 1.4;
+    font-size: 14px;
+    line-height: 1.5;
   }
 }
 
@@ -391,57 +387,57 @@
 
 @media (max-width: 380px) {
   .hero.hero-clean {
-    gap: 23px;
-    padding: 42px 18px 34px;
+    gap: 30px;
+    padding: 56px 18px 48px;
   }
 
   .hero-clean-eyebrow {
-    gap: 7px;
-    margin-bottom: 12px;
+    gap: 8px;
+    margin-bottom: 17px;
     font-size: 9px;
     letter-spacing: 1.2px;
   }
 
   .hero-clean h1 {
-    margin-bottom: 14px;
-    font-size: clamp(30px, 8vw, 36px);
-    line-height: 1.13;
+    margin-bottom: 19px;
+    font-size: 35px;
+    line-height: 1.17;
     letter-spacing: -0.9px;
   }
 
   .hero-clean-content p {
-    font-size: 13px;
-    line-height: 1.65;
+    font-size: 15px;
+    line-height: 1.75;
   }
 
   .hero-clean-actions {
-    gap: 9px;
-    margin-top: 19px;
+    gap: 10px;
+    margin-top: 25px;
   }
 
   .hero-clean-actions a {
-    min-height: 42px;
-    padding: 0 13px;
-    font-size: 11px;
+    min-height: 46px;
+    padding: 0 15px;
+    font-size: 12px;
   }
 
   .hero-clean-note {
-    margin-top: 15px;
-    font-size: 9px;
+    margin-top: 20px;
+    font-size: 10px;
   }
 
   .hero-clean-image {
-    height: 235px;
-    min-height: 235px;
+    height: 285px;
+    min-height: 285px;
     border-width: 5px;
-    border-radius: 20px;
+    border-radius: 22px;
   }
 
   .hero-clean-image-caption {
-    right: 8px;
-    bottom: 8px;
-    left: 8px;
-    padding: 9px 11px;
+    right: 9px;
+    bottom: 9px;
+    left: 9px;
+    padding: 12px 13px;
   }
 
   .hero-clean-image-caption span {
@@ -450,7 +446,7 @@
   }
 
   .hero-clean-image-caption strong {
-    font-size: 11px;
+    font-size: 13px;
   }
 }
 
@@ -458,8 +454,8 @@
 
 @media (max-width: 340px) {
   .hero.hero-clean {
-    gap: 20px;
-    padding: 36px 14px 30px;
+    gap: 27px;
+    padding: 50px 14px 42px;
   }
 
   .hero-clean-eyebrow {
@@ -468,43 +464,42 @@
   }
 
   .hero-clean h1 {
-    font-size: 29px;
-    line-height: 1.15;
-    letter-spacing: -0.7px;
+    font-size: 32px;
+    line-height: 1.17;
   }
 
   .hero-clean-content p {
-    font-size: 12px;
-    line-height: 1.6;
+    font-size: 14px;
+    line-height: 1.75;
   }
 
   .hero-clean-actions {
-    gap: 8px;
-    margin-top: 17px;
+    gap: 9px;
+    margin-top: 23px;
   }
 
   .hero-clean-actions a {
-    min-height: 40px;
-    padding: 0 11px;
-    font-size: 10px;
+    min-height: 44px;
+    padding: 0 12px;
+    font-size: 11px;
   }
 
   .hero-clean-note {
-    font-size: 9px;
+    font-size: 10px;
   }
 
   .hero-clean-image {
-    height: 215px;
-    min-height: 215px;
-    border-radius: 17px;
+    height: 265px;
+    min-height: 265px;
+    border-radius: 19px;
   }
 
   .hero-clean-image-caption {
-    padding: 8px 10px;
+    padding: 10px 11px;
   }
 
   .hero-clean-image-caption strong {
-    font-size: 10px;
+    font-size: 12px;
   }
 }
 
