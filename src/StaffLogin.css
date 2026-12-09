@@ -1,0 +1,811 @@
+
+/* =========================================
+   KLW STAFF PORTAL — PREMIUM REDESIGN
+========================================= */
+
+.staff-page {
+  min-height: 100vh;
+  padding: 35px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at 8% 12%, rgba(193, 160, 220, .32), transparent 30%),
+    radial-gradient(circle at 92% 85%, rgba(234, 198, 209, .38), transparent 28%),
+    #F2EDF6;
+  font-family: "DM Sans", sans-serif;
+}
+
+.staff-shell {
+  position: relative;
+  width: 100%;
+  max-width: 1320px;
+  min-height: 760px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.85);
+  border-radius: 28px;
+  background: #FFFCF9;
+  box-shadow:
+    0 35px 100px rgba(57, 37, 78, .17),
+    0 8px 25px rgba(57, 37, 78, .06);
+}
+
+/* =========================================
+   LEFT BRAND PANEL
+========================================= */
+
+.staff-brand-panel {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 48px 52px 38px;
+  color: white;
+  background:
+    radial-gradient(ellipse at 90% 15%, rgba(234,198,209,.24), transparent 32%),
+    radial-gradient(ellipse at 5% 90%, rgba(147,116,175,.35), transparent 40%),
+    linear-gradient(145deg, #69458A 0%, #49305F 52%, #30203F 100%);
+}
+
+.staff-brand-panel::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  opacity: .15;
+  background-image:
+    linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px);
+  background-size: 48px 48px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.staff-brand-top {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.staff-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border: 0;
+  padding: 0;
+  color: white;
+  background: transparent;
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  cursor: pointer;
+}
+
+.staff-logo-mark {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 60px;
+  height: 43px;
+  padding: 0 5px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 14px;
+  background: rgba(255,255,255,.13);
+  box-shadow: 0 5px 20px rgba(0,0,0,.08);
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.staff-portal-label {
+  padding: 10px 15px;
+  border: 1px solid rgba(255,255,255,.28);
+  border-radius: 30px;
+  background: rgba(255,255,255,.10);
+  backdrop-filter: blur(12px);
+  color: #FFF2F7;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.7px;
+}
+
+.staff-brand-content {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+  margin: 65px 0;
+}
+
+.staff-overline {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  color: #F0DCEB;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.staff-overline span {
+  width: 25px;
+  height: 2px;
+  border-radius: 3px;
+  background: #EAC6D1;
+}
+
+.staff-brand-content h1 {
+  margin: 30px 0 22px;
+  color: #fff;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(48px, 5vw, 70px);
+  line-height: 1.1;
+  letter-spacing: -2.5px;
+  font-weight: 600;
+}
+
+.staff-brand-content h1 em {
+  color: #F4CEDB;
+  font-weight: 500;
+}
+
+.staff-brand-content > p {
+  max-width: 420px;
+  margin: 0;
+  color: rgba(255,255,255,.83);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.staff-brand-points {
+  display: grid;
+  gap: 22px;
+  margin-top: 48px;
+}
+
+.staff-brand-points > div {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+.staff-point-icon {
+  display: grid;
+  place-items: center;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  border: 1px solid rgba(255,255,255,.26);
+  border-radius: 15px;
+  background: rgba(255,255,255,.12);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.12);
+  color: #F6D3DE;
+  font-size: 22px;
+}
+
+.staff-brand-points strong,
+.staff-brand-points small {
+  display: block;
+}
+
+.staff-brand-points strong {
+  margin-bottom: 5px;
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.staff-brand-points small {
+  color: rgba(255,255,255,.72);
+  font-size: 11px;
+}
+
+.staff-brand-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  color: rgba(255,255,255,.65);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.staff-decoration {
+  position: absolute;
+  z-index: 1;
+  border: 1px solid rgba(255,255,255,.12);
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.staff-decoration-one {
+  width: 480px;
+  height: 480px;
+  right: -270px;
+  top: 12%;
+  background: radial-gradient(circle, rgba(255,255,255,.05), transparent 68%);
+}
+
+.staff-decoration-two {
+  width: 340px;
+  height: 340px;
+  right: -190px;
+  top: 25%;
+}
+
+/* =========================================
+   RIGHT LOGIN AREA
+========================================= */
+
+.staff-form-panel {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 55px clamp(35px, 5vw, 75px);
+  background:
+    radial-gradient(circle at 95% 5%, rgba(234,198,209,.20), transparent 30%),
+    linear-gradient(145deg, #FFFEFD, #F9F5FB);
+}
+
+.staff-back-button {
+  position: absolute;
+  top: 35px;
+  left: 42px;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 13px;
+  border: 1px solid #EAE2EF;
+  border-radius: 30px;
+  background: rgba(255,255,255,.8);
+  color: #695B70;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all .25s ease;
+}
+
+.staff-back-button:hover {
+  border-color: #C9B5D8;
+  background: #F5EFF9;
+  color: #593779;
+  transform: translateX(-3px);
+}
+
+.staff-back-button span {
+  font-size: 17px;
+}
+
+/* THE LOGIN CARD — MAIN FOCAL POINT */
+
+.staff-form-content {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+  margin: 48px auto 15px;
+  padding: 43px 39px 36px;
+  border: 1px solid rgba(224, 211, 234, .9);
+  border-radius: 23px;
+  background: rgba(255,255,255,.94);
+  box-shadow:
+    0 24px 65px rgba(57,37,78,.11),
+    0 5px 18px rgba(57,37,78,.045),
+    inset 0 1px 0 rgba(255,255,255,.95);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.staff-form-content::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 35px;
+  right: 35px;
+  height: 4px;
+  border-radius: 0 0 10px 10px;
+  background: linear-gradient(90deg, #593779, #A783BC, #EAC6D1);
+}
+
+.staff-form-heading {
+  margin-bottom: 30px;
+}
+
+.staff-lock-icon {
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  margin-bottom: 23px;
+  border: 1px solid #E7D8EF;
+  border-radius: 18px;
+  background: linear-gradient(145deg, #F5EDF9, #EDE1F3);
+  box-shadow: 0 7px 18px rgba(89,55,121,.09);
+  color: #593779;
+  font-size: 30px;
+}
+
+.staff-form-eyebrow {
+  color: #8863A0;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.staff-form-heading h2 {
+  margin: 12px 0 10px;
+  color: #342044;
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: 43px;
+  font-weight: 600;
+  letter-spacing: -1.3px;
+}
+
+.staff-form-heading p {
+  margin: 0;
+  color: #716779;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* =========================================
+   LOGIN INPUTS
+========================================= */
+
+.staff-login-form {
+  display: flex;
+  flex-direction: column;
+}
+
+.staff-login-form label {
+  display: block;
+  margin-bottom: 10px;
+  color: #403149;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.staff-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 57px;
+  margin-bottom: 23px;
+  padding: 0 16px;
+  border: 1.5px solid #DED3E7;
+  border-radius: 12px;
+  background: #FCFAFE;
+  box-shadow: inset 0 1px 3px rgba(57,37,78,.025);
+  transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+
+.staff-input-wrap:hover {
+  border-color: #BBA5CD;
+  background: #fff;
+}
+
+.staff-input-wrap:focus-within {
+  border-color: #805BA0;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(128,91,160,.13);
+}
+
+.staff-input-icon {
+  flex-shrink: 0;
+  color: #8E70A4;
+  font-size: 18px;
+}
+
+.staff-input-wrap input {
+  width: 100%;
+  min-width: 0;
+  height: 55px;
+  padding: 0;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: #39254E;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.staff-input-wrap input::placeholder {
+  color: #A59AAA;
+}
+
+.staff-password-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.staff-forgot-button {
+  margin-bottom: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #805B98;
+  font-family: inherit;
+  font-size: 11px;
+  font-weight: 800;
+  cursor: pointer;
+  transition: color .2s ease;
+}
+
+.staff-forgot-button:hover {
+  color: #BD8299;
+  text-decoration: underline;
+}
+
+.staff-show-password {
+  flex-shrink: 0;
+  padding: 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: #805B98;
+  font-family: inherit;
+  font-size: 10px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.staff-show-password:hover {
+  color: #39254E;
+}
+
+/* FEEDBACK MESSAGE */
+
+.staff-message {
+  margin: -5px 0 18px;
+  padding: 13px 15px;
+  border: 1px solid #E8D5A7;
+  border-radius: 10px;
+  background: #FFF9E9;
+  color: #725B2D;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+/* =========================================
+   SIGN-IN BUTTON
+========================================= */
+
+.staff-submit-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  width: 100%;
+  min-height: 57px;
+  margin-top: 5px;
+  overflow: hidden;
+  border: 1px solid rgba(255,255,255,.15);
+  border-radius: 12px;
+  background: linear-gradient(110deg, #69458A, #593779 55%, #43275F);
+  box-shadow:
+    0 12px 25px rgba(89,55,121,.25),
+    inset 0 1px 0 rgba(255,255,255,.18);
+  color: white;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease, filter .25s ease;
+}
+
+.staff-submit-button::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 65%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.17), transparent);
+  transition: left .55s ease;
+}
+
+.staff-submit-button:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.08);
+  box-shadow: 0 17px 32px rgba(89,55,121,.31);
+}
+
+.staff-submit-button:hover::before {
+  left: 130%;
+}
+
+.staff-submit-button span {
+  font-size: 20px;
+}
+
+/* =========================================
+   SECURITY AND SUPPORT
+========================================= */
+
+.staff-security-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 24px;
+  padding: 15px;
+  border: 1px solid #E6DCEC;
+  border-radius: 12px;
+  background: linear-gradient(110deg, #F8F3FB, #FFF8FA);
+}
+
+.staff-security-note > span {
+  color: #805B98;
+  font-size: 19px;
+}
+
+.staff-security-note p {
+  margin: 0;
+  color: #6D6176;
+  font-size: 10px;
+  line-height: 1.8;
+}
+
+.staff-access-help {
+  margin-top: 27px;
+  text-align: center;
+}
+
+.staff-access-help p {
+  margin: 0 0 7px;
+  color: #45354E;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.staff-access-help span {
+  color: #817987;
+  font-size: 11px;
+}
+
+.staff-mobile-footer {
+  display: none;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 1000px) {
+  .staff-page {
+    padding: 20px;
+  }
+
+  .staff-shell {
+    grid-template-columns: .9fr 1.1fr;
+    min-height: 720px;
+  }
+
+  .staff-brand-panel {
+    padding: 38px 32px;
+  }
+
+  .staff-brand-content h1 {
+    font-size: 49px;
+  }
+
+  .staff-form-panel {
+    padding: 55px 28px;
+  }
+
+  .staff-form-content {
+    padding: 36px 27px 30px;
+  }
+
+  .staff-back-button {
+    left: 28px;
+  }
+}
+
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 650px) {
+  .staff-page {
+    min-height: 100vh;
+    padding: 0;
+    align-items: stretch;
+    background: #F7F1F8;
+  }
+
+  .staff-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    height: auto;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  /* BRANDING AND INFORMATION */
+
+  .staff-brand-panel {
+    min-height: auto;
+    padding: 24px 25px 30px;
+    overflow: hidden;
+  }
+
+  .staff-brand-top {
+    align-items: center;
+  }
+
+  .staff-logo {
+    font-size: 19px;
+    gap: 10px;
+  }
+
+  .staff-logo-mark {
+    width: 52px;
+    height: 37px;
+    padding: 0 4px;
+    border-radius: 12px;
+    font-size: 17px;
+    letter-spacing: 0.8px;
+  }
+
+  .staff-portal-label {
+    padding: 8px 11px;
+    font-size: 8px;
+  }
+
+  .staff-brand-content {
+    margin: 35px 0 30px;
+  }
+
+  .staff-overline {
+    font-size: 8px;
+    letter-spacing: 1.3px;
+  }
+
+  .staff-brand-content h1 {
+    margin: 15px 0 12px;
+    font-size: 39px;
+    letter-spacing: -1px;
+  }
+
+  .staff-brand-content > p {
+    max-width: 400px;
+    margin-bottom: 0;
+    font-size: 12px;
+    line-height: 1.8;
+  }
+
+  /* RESTORE BRAND INFORMATION */
+
+  .staff-brand-points {
+    display: grid;
+    gap: 18px;
+    margin-top: 30px;
+  }
+
+  .staff-brand-points > div {
+    gap: 13px;
+  }
+
+  .staff-point-icon {
+    flex-basis: 40px;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    font-size: 19px;
+  }
+
+  .staff-brand-points strong {
+    font-size: 12px;
+  }
+
+  .staff-brand-points small {
+    font-size: 10px;
+    line-height: 1.6;
+  }
+
+  .staff-brand-footer {
+    display: flex;
+    margin-top: 30px;
+    font-size: 8px;
+  }
+
+  /* LOGIN SECTION */
+
+  .staff-form-panel {
+    flex: none;
+    width: 100%;
+    padding: 105px 20px 30px;
+  }
+  
+  .staff-back-button {
+    top: 25px;
+    left: 22px;
+    z-index: 5;
+  }
+
+  .staff-back-button {
+    top: 20px;
+    left: 22px;
+  }
+
+  .staff-form-content {
+    width: 100%;
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 32px 23px 27px;
+    border-radius: 19px;
+    box-shadow: 0 16px 45px rgba(57,37,78,.12);
+  }
+
+  .staff-form-heading {
+    margin-bottom: 25px;
+  }
+
+  .staff-lock-icon {
+    width: 51px;
+    height: 51px;
+    margin-bottom: 18px;
+  }
+
+  .staff-form-heading h2 {
+    font-size: 36px;
+  }
+
+  .staff-mobile-footer {
+    display: block;
+    margin-top: 30px;
+    color: #918697;
+    font-size: 10px;
+    text-align: center;
+  }
+}
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 380px) {
+  .staff-brand-panel {
+    padding-right: 18px;
+    padding-left: 18px;
+  }
+
+  .staff-brand-content h1 {
+    font-size: 34px;
+  }
+
+  .staff-form-content {
+    padding: 28px 18px 24px;
+  }
+
+  .staff-form-heading h2 {
+    font-size: 32px;
+  }
+
+  .staff-password-label {
+    align-items: flex-start;
+  }
+
+  .staff-forgot-button {
+    font-size: 10px;
+  }
+}

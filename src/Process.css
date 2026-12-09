@@ -1,0 +1,175 @@
+
+/* =====================================
+   KLW HOW OUR PROCESS WORKS
+===================================== */
+
+.process-section {
+    position: relative;
+    padding: 110px 6%;
+    overflow: hidden;
+    background:
+      radial-gradient(circle at 85% 15%, rgba(190, 157, 216, 0.13), transparent 30%),
+      linear-gradient(135deg, #fff, #f8f3fa);
+  }
+  
+  .process-section .container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+  
+  /* SECTION HEADING */
+  
+  .process-heading {
+    max-width: 680px;
+    margin: 0 auto 60px;
+    text-align: center;
+  }
+  
+  .process-heading .section-eyebrow {
+    display: inline-block;
+    margin-bottom: 15px;
+    color: #8758a9;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+  
+  .process-heading h2 {
+    margin: 0 0 18px;
+    color: #30213e;
+    font-size: clamp(32px, 4vw, 46px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -1px;
+  }
+  
+  .process-heading p {
+    max-width: 580px;
+    margin: 0 auto;
+    color: #6e6277;
+    font-size: 15px;
+    line-height: 1.8;
+  }
+  
+  /* PROCESS GRID */
+  
+  .process-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 28px;
+  }
+  
+  /* PROCESS STEP */
+  
+  .process-step {
+    position: relative;
+    min-width: 0;
+    padding: 35px 28px;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 23px;
+    background: rgba(255, 255, 255, 0.68);
+    box-shadow: 0 14px 35px rgba(65, 35, 90, 0.08);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+  
+  .process-step:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 20px 42px rgba(65, 35, 90, 0.13);
+  }
+  
+  /* STEP NUMBER */
+  
+  .process-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    margin-bottom: 24px;
+    border-radius: 16px;
+    background: linear-gradient(135deg, #7543a5, #a477c8);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(117, 67, 165, 0.2);
+  }
+  
+  /* STEP TEXT */
+  
+  .process-step h3 {
+    margin: 0 0 13px;
+    color: #352542;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.35;
+  }
+  
+  .process-step p {
+    margin: 0;
+    color: #6e6277;
+    font-size: 13px;
+    line-height: 1.85;
+  }
+  
+  /* TABLET */
+  
+  @media (max-width: 900px) {
+    .process-section {
+      padding: 85px 5%;
+    }
+  
+    .process-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+  
+    .process-step {
+      padding: 29px 23px;
+    }
+  }
+  
+  /* MOBILE */
+  
+  @media (max-width: 700px) {
+    .process-section {
+      padding: 70px 6%;
+    }
+  
+    .process-heading {
+      margin-bottom: 35px;
+    }
+  
+    .process-heading h2 {
+      font-size: 33px;
+    }
+  
+    .process-heading p {
+      font-size: 13px;
+    }
+  
+    .process-grid {
+      grid-template-columns: 1fr;
+      gap: 17px;
+    }
+  
+    .process-step {
+      padding: 26px 23px;
+      border-radius: 20px;
+    }
+  
+    .process-number {
+      width: 47px;
+      height: 47px;
+      margin-bottom: 19px;
+      font-size: 15px;
+    }
+  
+    .process-step h3 {
+      font-size: 18px;
+    }
+  }
+  

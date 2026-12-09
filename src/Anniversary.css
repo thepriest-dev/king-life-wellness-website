@@ -1,0 +1,655 @@
+
+/* =========================================
+   KLW GOLDEN ANNIVERSARY — PREMIUM DESIGN
+========================================= */
+
+:root {
+    --anniversary-height: 94px;
+  
+    --plum-deep: #1a0b24;
+    --plum-mid: #332046;
+    --plum-rich: #4a2d61;
+  
+    --gold-light: #ffefc0;
+    --gold-mid: #eac36e;
+    --gold-deep: #b98535;
+  }
+  
+  /* =========================================
+     MAIN ANNIVERSARY BANNER
+  ========================================= */
+  
+  .anniversary-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: var(--anniversary-height);
+    z-index: 1100;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    overflow: hidden;
+  
+    background:
+      linear-gradient(
+        110deg,
+        #16091f 0%,
+        #2b173c 30%,
+        #49305d 60%,
+        #241331 100%
+      );
+  
+    border-bottom: 1px solid rgba(234, 195, 110, 0.75);
+  
+    box-shadow:
+      0 5px 25px rgba(15, 5, 25, 0.35),
+      0 2px 12px rgba(234, 195, 110, 0.12);
+  }
+  
+  /* Decorative texture */
+  
+  .anniversary-banner::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+  
+    background: repeating-linear-gradient(
+      125deg,
+      transparent 0px,
+      transparent 35px,
+      rgba(255, 255, 255, 0.025) 36px,
+      transparent 38px
+    );
+  
+    pointer-events: none;
+  }
+  
+  /* Animated golden sheen */
+  
+  .anniversary-banner::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -45%;
+  
+    width: 35%;
+    height: 100%;
+  
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(255, 239, 192, 0.12),
+      transparent
+    );
+  
+    transform: skewX(-25deg);
+    animation: bannerSheen 9s ease-in-out infinite;
+  
+    pointer-events: none;
+  }
+  
+  /* =========================================
+     AMBIENT GOLDEN GLOW
+  ========================================= */
+  
+  .anniversary-glow {
+    position: absolute;
+    inset: 0;
+  
+    background:
+      radial-gradient(
+        ellipse at 50% 50%,
+        rgba(234, 195, 110, 0.13),
+        transparent 55%
+      );
+  
+    pointer-events: none;
+  }
+  
+  /* =========================================
+     DECORATIVE SPARKLES
+  ========================================= */
+  
+  .anniversary-sparkle {
+    position: absolute;
+    z-index: 1;
+  
+    color: #ffe7a0;
+    font-size: 17px;
+    font-weight: 700;
+  
+    opacity: 0.9;
+  
+    text-shadow:
+      0 0 6px rgba(255, 220, 130, 0.95),
+      0 0 14px rgba(255, 190, 80, 0.75);
+  
+    animation: subtleTwinkle 2.5s ease-in-out infinite;
+  
+    pointer-events: none;
+  }
+  
+  .sparkle-one {
+    top: 13%;
+    left: 8%;
+  }
+  
+  .sparkle-two {
+    top: 65%;
+    left: 19%;
+    animation-delay: 0.5s;
+  }
+  
+  .sparkle-three {
+    top: 18%;
+    right: 23%;
+    animation-delay: 1s;
+  }
+  
+  .sparkle-four {
+    top: 68%;
+    right: 9%;
+    animation-delay: 1.5s;
+  }
+  
+  /* =========================================
+     INNER CONTENT LAYOUT
+  ========================================= */
+  
+  .anniversary-inner {
+    position: relative;
+    z-index: 2;
+  
+    width: min(calc(100% - 48px), 1120px);
+    height: 100%;
+  
+    display: grid;
+    grid-template-columns: 82px minmax(0, 1fr) auto;
+    align-items: center;
+  
+    gap: 25px;
+    margin: 0 auto;
+  }
+  
+  /* =========================================
+     GOLDEN 50 EMBLEM
+  ========================================= */
+  
+  .anniversary-emblem {
+    width: 78px;
+    height: 78px;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    flex-shrink: 0;
+    border-radius: 50%;
+  
+    background: conic-gradient(
+      from 20deg,
+      #b98535,
+      #fff0bd,
+      #d7a94e,
+      #fff4ce,
+      #b98535
+    );
+  
+    box-shadow:
+      0 0 0 2px rgba(255, 239, 192, 0.3),
+      0 0 18px rgba(234, 195, 110, 0.35),
+      inset 0 0 7px rgba(255, 255, 255, 0.6);
+  
+    animation: softSpin 20s linear infinite;
+  }
+  
+  .anniversary-emblem-ring {
+    width: 64px;
+    height: 64px;
+  
+    border-radius: 50%;
+  
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+    background: radial-gradient(
+      circle at 35% 25%,
+      #fff1bd,
+      #e8bd62 55%,
+      #bd8738
+    );
+  
+    border: 1px solid rgba(255, 255, 255, 0.65);
+  
+    box-shadow:
+      inset 0 2px 5px rgba(255, 255, 255, 0.6),
+      inset 0 -3px 6px rgba(105, 62, 12, 0.25);
+  
+    animation: softSpin 20s linear infinite reverse;
+  }
+  
+  /* Main number */
+  
+  .anniversary-number {
+    display: block;
+  
+    color: #fffdf5;
+  
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: 32px;
+    font-weight: 800;
+    line-height: 0.9;
+  
+    text-shadow:
+      0 2px 3px rgba(75, 40, 5, 0.75),
+      0 0 8px rgba(255, 255, 255, 0.6);
+  }
+  
+  /* Golden years */
+  
+  .anniversary-years {
+    display: block;
+  
+    color: #fff4cf;
+  
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    line-height: 1.2;
+  
+    text-shadow:
+      0 1px 2px rgba(65, 30, 0, 0.8),
+      0 0 8px rgba(255, 239, 192, 0.55);
+  }
+  
+  /* Dates */
+  
+  .anniversary-dates {
+    display: block;
+  
+    color: #55320c;
+  
+    font-family: "DM Sans", sans-serif;
+    font-size: 7px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-top: 3px;
+  }
+  
+  /* =========================================
+     ANNIVERSARY COPY
+  ========================================= */
+  
+  .anniversary-copy {
+    min-width: 0;
+  
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  
+    gap: 4px;
+  }
+  
+  .anniversary-kicker {
+    width: fit-content;
+  
+    color: var(--gold-light);
+  
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 3px;
+  
+    text-transform: uppercase;
+  }
+  
+  .anniversary-kicker::after {
+    content: "";
+    display: block;
+  
+    width: 48px;
+    height: 1px;
+  
+    margin-top: 4px;
+  
+    background: linear-gradient(
+      90deg,
+      var(--gold-light),
+      transparent
+    );
+  
+    animation: rulePulse 3s ease-in-out infinite;
+  }
+  
+  .anniversary-copy strong {
+    color: #fff5d9;
+  
+    font-family: "Playfair Display", Georgia, serif;
+    font-size: clamp(18px, 2.2vw, 24px);
+    font-weight: 700;
+    line-height: 1.15;
+  
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+  }
+  
+  .anniversary-subtitle {
+    color: rgba(255, 245, 225, 0.88);
+  
+    font-family: "DM Sans", sans-serif;
+    font-size: clamp(11px, 1.2vw, 13px);
+    font-weight: 400;
+    line-height: 1.35;
+  
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  /* =========================================
+     RIGHT-HAND SIGNOFF
+  ========================================= */
+  
+  .anniversary-signoff {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  
+    gap: 7px;
+  
+    padding: 10px 17px;
+  
+    border: 1px solid rgba(234, 195, 110, 0.45);
+    border-radius: 4px;
+  
+    background: rgba(255, 255, 255, 0.045);
+  
+    color: var(--gold-light);
+  
+    font-family: "DM Sans", sans-serif;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 2px;
+  
+    white-space: nowrap;
+  }
+  
+  .anniversary-signoff-line {
+    display: block;
+  
+    width: 35px;
+    height: 1px;
+  
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--gold-mid),
+      transparent
+    );
+  }
+  
+  .anniversary-star {
+    display: block;
+    color: #ffe7a0;
+    font-size: 14px;
+    line-height: 1;
+  
+    text-shadow: 0 0 8px rgba(255, 220, 130, 0.8);
+  }
+  
+  /* =========================================
+     ANIMATIONS
+  ========================================= */
+  
+  @keyframes bannerSheen {
+    0% {
+      left: -45%;
+    }
+  
+    45%,
+    100% {
+      left: 120%;
+    }
+  }
+  
+  @keyframes subtleTwinkle {
+    0%,
+    100% {
+      opacity: 0.35;
+      transform: scale(0.75) rotate(0deg);
+    }
+  
+    50% {
+      opacity: 1;
+      transform: scale(1.25) rotate(18deg);
+    }
+  }
+  
+  @keyframes softSpin {
+    from {
+      transform: rotate(0deg);
+    }
+  
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  
+  @keyframes rulePulse {
+    0%,
+    100% {
+      opacity: 0.5;
+      width: 35px;
+    }
+  
+    50% {
+      opacity: 1;
+      width: 65px;
+    }
+  }
+  
+  /* =========================================
+     WEBSITE HEADER POSITIONING
+  ========================================= */
+  
+  .header {
+    position: relative;
+    top: var(--anniversary-height);
+  }
+  
+  .website {
+    padding-top: calc(
+      var(--anniversary-height) +
+      var(--rrrc-header-height, 84px)
+    );
+  
+    scroll-padding-top: calc(
+      var(--anniversary-height) +
+      var(--rrrc-header-height, 84px)
+    );
+  }
+  
+  /* =========================================
+     TABLET RESPONSIVENESS
+  ========================================= */
+  
+  @media (max-width: 1000px) {
+    .anniversary-inner {
+      grid-template-columns: 72px minmax(0, 1fr);
+      gap: 18px;
+    }
+  
+    .anniversary-emblem {
+      width: 68px;
+      height: 68px;
+    }
+  
+    .anniversary-emblem-ring {
+      width: 56px;
+      height: 56px;
+    }
+  
+    .anniversary-number {
+      font-size: 28px;
+    }
+  
+    .anniversary-signoff {
+      display: none;
+    }
+  
+    .anniversary-subtitle {
+      font-size: 11px;
+    }
+  }
+  
+  
+/* =========================================
+   MOBILE RESPONSIVENESS
+========================================= */
+
+@media (max-width: 700px) {
+    :root {
+      --anniversary-height: 100px;
+    }
+  
+    .anniversary-inner {
+      width: calc(100% - 30px);
+      grid-template-columns: 62px minmax(0, 1fr);
+      align-items: center;
+      gap: 12px;
+    }
+  
+    .anniversary-emblem {
+      width: 60px;
+      height: 60px;
+    }
+  
+    .anniversary-emblem-ring {
+      width: 50px;
+      height: 50px;
+    }
+  
+    .anniversary-number {
+      font-size: 25px;
+    }
+  
+    .anniversary-years {
+      font-size: 7px;
+      letter-spacing: 1.2px;
+    }
+  
+    .anniversary-dates {
+      font-size: 6px;
+    }
+  
+    .anniversary-copy {
+      min-width: 0;
+      gap: 5px;
+    }
+  
+    .anniversary-kicker {
+      font-size: 7px;
+      letter-spacing: 1.5px;
+    }
+  
+    .anniversary-copy strong {
+      font-size: clamp(14px, 3.8vw, 17px);
+      line-height: 1.2;
+    }
+  
+    .anniversary-subtitle {
+      display: block;
+      font-size: 10px;
+      line-height: 1.35;
+      white-space: normal;
+      overflow: hidden;
+      text-overflow: unset;
+    }
+  
+    .anniversary-signoff {
+      display: none;
+    }
+  
+    .anniversary-sparkle {
+      font-size: 12px;
+    }
+  
+    .sparkle-three,
+    .sparkle-four {
+      font-size: 10px;
+    }
+  }
+  
+  /* =========================================
+     SMALL MOBILE SCREENS
+  ========================================= */
+  
+  @media (max-width: 380px) {
+    :root {
+      --anniversary-height: 96px;
+    }
+  
+    .anniversary-inner {
+      width: calc(100% - 22px);
+      grid-template-columns: 54px minmax(0, 1fr);
+      gap: 9px;
+    }
+  
+    .anniversary-emblem {
+      width: 52px;
+      height: 52px;
+    }
+  
+    .anniversary-emblem-ring {
+      width: 44px;
+      height: 44px;
+    }
+  
+    .anniversary-number {
+      font-size: 22px;
+    }
+  
+    .anniversary-years {
+      font-size: 6px;
+      letter-spacing: 1px;
+    }
+  
+    .anniversary-dates {
+      font-size: 5px;
+    }
+  
+    .anniversary-kicker {
+      font-size: 6px;
+      letter-spacing: 1.1px;
+    }
+  
+    .anniversary-copy strong {
+      font-size: 14px;
+    }
+  
+    .anniversary-subtitle {
+      font-size: 9px;
+      line-height: 1.3;
+    }
+  }
+  
+  /* =========================================
+     ACCESSIBILITY — REDUCED MOTION
+  ========================================= */
+  
+  @media (prefers-reduced-motion: reduce) {
+    .anniversary-banner::after,
+    .anniversary-emblem,
+    .anniversary-emblem-ring,
+    .anniversary-sparkle,
+    .anniversary-kicker::after {
+      animation: none !important;
+    }
+  }
+  
