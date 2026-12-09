@@ -1,16 +1,14 @@
 
 /* =====================================
    KLW NAVIGATION
-   RESPONSIVE HEADER
+   RESPONSIVE HEADER — MOBILE FIX
 ===================================== */
-
-/* HEADER HEIGHT — CONTROLLED HERE */
 
 :root {
   --rrrc-header-height: 84px;
 }
 
-/* FIXED HEADER */
+/* HEADER */
 
 .header {
   position: fixed;
@@ -27,18 +25,27 @@
 
   border-bottom: 1px solid rgba(255, 255, 255, 0.65);
   box-shadow: 0 8px 30px rgba(65, 35, 90, 0.07);
+  box-sizing: border-box;
 }
+
+.header *,
+.header *::before,
+.header *::after {
+  box-sizing: border-box;
+}
+
+/* NAVIGATION CONTAINER */
 
 .nav-container {
   width: min(1200px, 92%);
   height: 100%;
-  min-height: 0;
+  min-width: 0;
   margin: 0 auto;
 
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 30px;
+  gap: 20px;
 }
 
 /* LOGO */
@@ -49,6 +56,7 @@
   gap: 12px;
   text-decoration: none;
   flex-shrink: 0;
+  min-width: 0;
 }
 
 .logo-mark {
@@ -84,18 +92,20 @@
   font-size: 17px;
   font-weight: 800;
   line-height: 1.15;
+  white-space: nowrap;
 }
 
 .logo-dot {
   color: #a477c8;
 }
 
-/* NAVIGATION LINKS */
+/* DESKTOP NAVIGATION */
 
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 30px;
+  gap: clamp(12px, 1.8vw, 30px);
+  min-width: 0;
 }
 
 .nav-links a {
@@ -103,6 +113,7 @@
   text-decoration: none;
   font-size: 13px;
   font-weight: 600;
+  white-space: nowrap;
   transition: color 0.25s ease;
 }
 
@@ -152,6 +163,7 @@
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
+  white-space: nowrap;
 
   transition: all 0.25s ease;
 }
@@ -184,26 +196,10 @@
   cursor: pointer;
 }
 
-/* TABLET */
+/* TABLET AND MOBILE NAVIGATION */
 
 @media (max-width: 900px) {
-  .nav-container {
-    width: 90%;
-    gap: 15px;
-  }
 
-  .nav-links {
-    gap: 17px;
-  }
-
-  .nav-links a {
-    font-size: 12px;
-  }
-}
-
-/* MOBILE */
-
-@media (max-width: 700px) {
   :root {
     --rrrc-header-height: 76px;
   }
@@ -230,44 +226,57 @@
     font-size: 15px;
   }
 
-  .menu-toggle {
-    display: flex;
-    width: 42px;
-    height: 42px;
+  /* SHOW THE MENU BUTTON */
+
+  .header .menu-toggle {
+    display: flex !important;
   }
 
-  .nav-links {
+  /* HIDE THE HORIZONTAL NAVIGATION */
+
+  .header .nav-links {
     position: absolute;
     top: 100%;
     left: 0;
     right: 0;
 
-    display: none;
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
+
+    display: none !important;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
 
     padding: 14px 5% 22px;
 
-    background: rgba(255, 255, 255, 0.96);
+    background: rgba(255, 255, 255, 0.97);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
 
     border-bottom: 1px solid rgba(117, 67, 165, 0.12);
     box-shadow: 0 15px 30px rgba(65, 35, 90, 0.1);
+
+    overflow-x: hidden;
   }
 
-  .nav-links.open {
-    display: flex;
+  /* SHOW LINKS WHEN MENU IS OPEN */
+
+  .header .nav-links.open {
+    display: flex !important;
   }
 
-  .nav-links a {
+  .header .nav-links a {
+    display: block;
+    width: 100%;
     padding: 14px 5px;
     font-size: 14px;
+    white-space: normal;
   }
 
-  .nav-cta,
-  .nav-staff-login {
+  .header .nav-links .nav-cta,
+  .header .nav-links .nav-staff-login {
     width: 100%;
     margin-top: 8px;
     text-align: center;
@@ -277,6 +286,7 @@
 /* COMPACT PHONES */
 
 @media (max-width: 380px) {
+
   :root {
     --rrrc-header-height: 70px;
   }
@@ -310,17 +320,17 @@
     font-size: 21px;
   }
 
-  .nav-links {
+  .header .nav-links {
     padding: 10px 18px 18px;
   }
 
-  .nav-links a {
+  .header .nav-links a {
     padding: 12px 4px;
     font-size: 13px;
   }
 
-  .nav-cta,
-  .nav-staff-login {
+  .header .nav-links .nav-cta,
+  .header .nav-links .nav-staff-login {
     padding: 11px 14px;
     font-size: 12px;
   }
@@ -329,6 +339,7 @@
 /* EXTRA SMALL PHONES */
 
 @media (max-width: 340px) {
+
   .nav-container {
     width: calc(100% - 20px);
     gap: 6px;
