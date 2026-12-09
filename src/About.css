@@ -474,7 +474,6 @@
     opacity: 0;
     transform: translateY(22px);
   }
-
   to {
     opacity: 1;
     transform: translateY(0);
@@ -527,16 +526,16 @@
 
 @media (max-width: 700px) {
   .about-section {
-    padding: 65px 5%;
+    padding: 75px 5%;
   }
 
   .about-intro {
-    margin-bottom: 48px;
+    margin-bottom: 58px;
   }
 
   .about-topline {
     gap: 10px;
-    margin-bottom: 30px;
+    margin-bottom: 38px;
     font-size: 9px;
     letter-spacing: 1.5px;
   }
@@ -547,146 +546,145 @@
 
   .about-intro-grid {
     grid-template-columns: minmax(0, 1fr);
-    gap: 22px;
+    gap: 30px;
   }
 
   .about-heading h2 {
     max-width: 450px;
-    font-size: clamp(36px, 8.5vw, 43px);
-    line-height: 1.14;
+    font-size: clamp(38px, 9vw, 46px);
+    line-height: 1.17;
     letter-spacing: -1.1px;
   }
 
   .about-intro-copy {
-    padding-left: 16px;
+    padding-left: 18px;
   }
 
   .about-intro-copy p {
-    margin-bottom: 14px;
-    font-size: 13px;
-    line-height: 1.75;
+    margin-bottom: 17px;
+    font-size: 15px;
+    line-height: 1.8;
   }
 
   .about-divisions-heading {
     display: block;
-    margin-bottom: 23px;
-    padding-bottom: 17px;
+    margin-bottom: 28px;
+    padding-bottom: 20px;
   }
 
   .about-divisions-heading h3 {
-    font-size: 26px;
+    font-size: 28px;
   }
 
   .about-divisions-heading > p {
-    margin-top: 10px;
-    font-size: 12px;
-    line-height: 1.7;
+    margin-top: 13px;
+    font-size: 14px;
+    line-height: 1.8;
   }
 
   .about-divisions {
     grid-template-columns: minmax(0, 1fr);
-    gap: 20px;
+    gap: 25px;
   }
 
   .about-division-card {
-    border-radius: 19px;
+    border-radius: 21px;
   }
 
   .about-division-image {
-    height: 220px;
+    height: 255px;
   }
 
   .about-division-number {
-    top: 14px;
-    left: 14px;
-    width: 38px;
-    height: 38px;
+    top: 16px;
+    left: 16px;
+    width: 41px;
+    height: 41px;
   }
 
   .about-image-label {
-    bottom: 17px;
-    left: 18px;
-    font-size: 9px;
+    bottom: 19px;
+    left: 20px;
+    font-size: 10px;
   }
 
   .about-division-content {
-    padding: 22px;
+    padding: 27px;
   }
 
   .about-division-icon {
-    width: 43px;
-    height: 43px;
-    margin-bottom: 16px;
-    font-size: 23px;
-  }
-
-  .about-division-kicker {
-    margin-bottom: 9px;
-    font-size: 8px;
-  }
-
-  .about-division-content h3 {
+    width: 46px;
+    height: 46px;
+    margin-bottom: 19px;
     font-size: 24px;
   }
 
-  .about-division-content p {
-    font-size: 12px;
-    line-height: 1.75;
-  }
-
-  .about-division-tags {
-    gap: 7px;
-    margin-top: 17px;
-  }
-
-  .about-division-tags span {
-    padding: 8px 11px;
+  .about-division-kicker {
+    margin-bottom: 11px;
     font-size: 9px;
   }
 
-  .about-division-link {
+  .about-division-content h3 {
+    font-size: 26px;
+  }
+
+  .about-division-content p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+
+  .about-division-tags {
+    gap: 8px;
     margin-top: 20px;
-    font-size: 11px;
+  }
+
+  .about-division-tags span {
+    padding: 9px 12px;
+    font-size: 10px;
+  }
+
+  .about-division-link {
+    margin-top: 23px;
+    font-size: 12px;
   }
 
   .about-commitment {
     grid-template-columns: minmax(0, 1fr);
-    gap: 17px;
-    margin-top: 42px;
-    padding: 25px 21px;
-    border-radius: 6px 25px 6px 25px;
+    gap: 20px;
+    margin-top: 52px;
+    padding: 30px 25px;
+    border-radius: 7px 28px 7px 28px;
   }
 
   .about-commitment-mark {
-    width: 56px;
-    height: 56px;
-    min-width: 56px;
-    border-radius: 15px;
-    font-size: 17px;
-    letter-spacing: .8px;
+    width: 62px;
+    height: 62px;
+    min-width: 62px;
+    border-radius: 17px;
+    font-size: 19px;
   }
 
   .about-commitment-copy > span {
-    margin-bottom: 8px;
-    font-size: 8px;
-    letter-spacing: 1.6px;
+    margin-bottom: 10px;
+    font-size: 9px;
+    letter-spacing: 1.7px;
   }
 
   .about-commitment-copy h3 {
-    font-size: clamp(22px, 6vw, 27px);
-    line-height: 1.3;
+    font-size: 26px;
+    line-height: 1.35;
   }
 
   .about-commitment-copy p {
-    font-size: 11px;
-    line-height: 1.7;
+    font-size: 13px;
+    line-height: 1.8;
   }
 
   .about-commitment-link {
     grid-column: auto;
     justify-self: start;
-    padding: 12px 16px;
-    font-size: 10px;
+    padding: 14px 18px;
+    font-size: 11px;
   }
 
   .about-decoration-one {
@@ -705,71 +703,76 @@
 
 @media (max-width: 380px) {
   .about-section {
-    padding: 55px 18px;
+    padding: 65px 18px;
+  }
+
+  .about-intro {
+    margin-bottom: 50px;
   }
 
   .about-topline {
-    gap: 7px;
+    gap: 8px;
+    margin-bottom: 32px;
     font-size: 8px;
     letter-spacing: 1.2px;
   }
 
   .about-topline-line {
-    width: 17px;
+    width: 18px;
   }
 
   .about-heading h2 {
-    font-size: 34px;
+    font-size: 36px;
     letter-spacing: -.8px;
   }
 
-  .about-eyebrow {
-    font-size: 9px;
-    letter-spacing: 1.5px;
-  }
-
   .about-intro-copy p {
-    font-size: 12px;
+    font-size: 14px;
+    line-height: 1.8;
   }
 
   .about-divisions-heading h3 {
-    font-size: 24px;
+    font-size: 26px;
   }
 
   .about-division-image {
-    height: 195px;
+    height: 235px;
   }
 
   .about-division-content {
-    padding: 19px;
+    padding: 24px;
   }
 
   .about-division-content h3 {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .about-division-content p {
-    font-size: 12px;
+    font-size: 13px;
   }
 
   .about-division-tags span {
-    padding: 7px 9px;
-    font-size: 8px;
+    padding: 8px 10px;
+    font-size: 9px;
   }
 
   .about-commitment {
-    padding: 22px 17px;
+    padding: 26px 20px;
   }
 
   .about-commitment-mark {
-    width: 49px;
-    height: 49px;
-    min-width: 49px;
-    font-size: 15px;
+    width: 56px;
+    height: 56px;
+    min-width: 56px;
+    font-size: 17px;
   }
 
   .about-commitment-copy h3 {
-    font-size: 22px;
+    font-size: 24px;
+  }
+
+  .about-commitment-copy p {
+    font-size: 12px;
   }
 
   .about-decoration-one {
@@ -781,7 +784,7 @@
 
 @media (max-width: 340px) {
   .about-section {
-    padding: 48px 14px;
+    padding: 58px 14px;
   }
 
   .about-topline {
@@ -790,53 +793,53 @@
   }
 
   .about-heading h2 {
-    font-size: 31px;
+    font-size: 33px;
   }
 
   .about-intro-copy {
-    padding-left: 12px;
+    padding-left: 14px;
   }
 
   .about-intro-copy p {
-    font-size: 11px;
-    line-height: 1.7;
+    font-size: 13px;
+    line-height: 1.75;
   }
 
   .about-divisions-heading h3 {
-    font-size: 22px;
+    font-size: 24px;
   }
 
   .about-division-image {
-    height: 180px;
+    height: 220px;
   }
 
   .about-division-content {
-    padding: 17px;
+    padding: 21px;
   }
 
   .about-division-content h3 {
-    font-size: 20px;
+    font-size: 22px;
   }
 
   .about-division-tags {
-    gap: 6px;
+    gap: 7px;
   }
 
   .about-division-tags span {
-    padding: 7px 8px;
+    padding: 8px 9px;
     font-size: 8px;
   }
 
   .about-commitment {
-    padding: 19px 15px;
+    padding: 23px 17px;
   }
 
   .about-commitment-copy h3 {
-    font-size: 20px;
+    font-size: 22px;
   }
 
   .about-commitment-copy p {
-    font-size: 10px;
+    font-size: 11px;
   }
 }
 
