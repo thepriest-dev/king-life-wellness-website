@@ -1,7 +1,10 @@
 
 /* =====================================
    KLW NAVIGATION
+   RESPONSIVE HEADER
 ===================================== */
+
+/* HEADER HEIGHT — CONTROLLED HERE */
 
 :root {
   --rrrc-header-height: 84px;
@@ -10,23 +13,28 @@
 /* FIXED HEADER */
 
 .header {
-  position: fixed !important;
-  top: 0;
+  position: fixed;
+  top: var(--anniversary-height, 94px);
   left: 0;
   right: 0;
   width: 100%;
-  z-index: 10000;
+  height: var(--rrrc-header-height);
+  z-index: 1000;
+
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
+
   border-bottom: 1px solid rgba(255, 255, 255, 0.65);
   box-shadow: 0 8px 30px rgba(65, 35, 90, 0.07);
 }
 
 .nav-container {
   width: min(1200px, 92%);
-  min-height: var(--rrrc-header-height);
+  height: 100%;
+  min-height: 0;
   margin: 0 auto;
+
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -46,16 +54,20 @@
 .logo-mark {
   width: 58px;
   height: 44px;
+
   display: flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+
   border-radius: 14px;
   background: linear-gradient(135deg, #7543a5, #a477c8);
   color: #fff;
+
   font-size: 17px;
   font-weight: 800;
   letter-spacing: 1px;
+
   box-shadow: 0 6px 16px rgba(117, 67, 165, 0.2);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
@@ -104,12 +116,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   padding: 12px 22px;
   border-radius: 30px;
+
   background: linear-gradient(135deg, #7543a5, #9869bd);
   color: #fff !important;
+
   font-weight: 700;
   text-decoration: none;
+
   box-shadow: 0 7px 18px rgba(117, 67, 165, 0.2);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
@@ -125,14 +141,18 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+
   padding: 11px 20px;
   border-radius: 30px;
+
   border: 1px solid rgba(117, 67, 165, 0.3);
   background: rgba(255, 255, 255, 0.72);
   color: #7543a5 !important;
+
   font-size: 13px;
   font-weight: 700;
   text-decoration: none;
+
   transition: all 0.25s ease;
 }
 
@@ -149,13 +169,17 @@
   display: none;
   width: 43px;
   height: 43px;
+
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
+
   border: 1px solid rgba(117, 67, 165, 0.18);
   border-radius: 12px;
+
   background: rgba(255, 255, 255, 0.8);
   color: #7543a5;
+
   font-size: 23px;
   cursor: pointer;
 }
@@ -186,7 +210,6 @@
 
   .nav-container {
     width: calc(100% - 36px);
-    min-height: var(--rrrc-header-height);
     gap: 10px;
   }
 
@@ -218,14 +241,18 @@
     top: 100%;
     left: 0;
     right: 0;
+
     display: none;
     flex-direction: column;
     align-items: stretch;
     gap: 0;
+
     padding: 14px 5% 22px;
+
     background: rgba(255, 255, 255, 0.96);
     backdrop-filter: blur(22px);
     -webkit-backdrop-filter: blur(22px);
+
     border-bottom: 1px solid rgba(117, 67, 165, 0.12);
     box-shadow: 0 15px 30px rgba(65, 35, 90, 0.1);
   }
@@ -247,7 +274,7 @@
   }
 }
 
-/* COMPACT PHONES: 320px–380px */
+/* COMPACT PHONES */
 
 @media (max-width: 380px) {
   :root {
@@ -256,7 +283,6 @@
 
   .nav-container {
     width: calc(100% - 24px);
-    min-height: 70px;
     gap: 8px;
   }
 
@@ -300,7 +326,7 @@
   }
 }
 
-/* EXTRA SMALL PHONES: 320px–340px */
+/* EXTRA SMALL PHONES */
 
 @media (max-width: 340px) {
   .nav-container {
