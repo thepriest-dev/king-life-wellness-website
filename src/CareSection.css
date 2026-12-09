@@ -4,242 +4,341 @@
 ===================================== */
 
 .care-section {
-    position: relative;
-    padding: 110px 6%;
-    overflow: hidden;
-    background:
-      radial-gradient(circle at 85% 20%, rgba(190, 157, 216, 0.15), transparent 32%),
-      linear-gradient(135deg, #fff, #f8f3fa);
+  position: relative;
+  padding: 110px 6%;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(190, 157, 216, 0.15), transparent 32%),
+    linear-gradient(135deg, #fff, #f8f3fa);
+}
+
+.care-container {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: center;
+  gap: 75px;
+  width: 100%;
+  max-width: 1200px;
+  min-width: 0;
+  margin: 0 auto;
+}
+
+/* =====================================
+   CARE IMAGE
+===================================== */
+
+.care-image {
+  position: relative;
+  min-width: 0;
+  min-height: 470px;
+  overflow: hidden;
+  border: 8px solid rgba(255, 255, 255, 0.75);
+  border-radius: 30px;
+  background: #eadff1;
+  box-shadow: 0 24px 60px rgba(65, 35, 90, 0.14);
+}
+
+.care-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 470px;
+  object-fit: cover;
+}
+
+/* =====================================
+   CARE CONTENT
+===================================== */
+
+.care-content {
+  width: 100%;
+  max-width: 530px;
+  min-width: 0;
+}
+
+.care-content .section-eyebrow {
+  display: inline-block;
+  margin-bottom: 17px;
+  color: #8758a9;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.care-content h2 {
+  margin: 0 0 22px;
+  color: #30213e;
+  font-size: clamp(34px, 4vw, 47px);
+  font-weight: 800;
+  line-height: 1.18;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+}
+
+.care-content p {
+  margin: 0 0 18px;
+  color: #6e6277;
+  font-size: 15px;
+  line-height: 1.9;
+  overflow-wrap: break-word;
+}
+
+.care-content a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 49px;
+  margin-top: 13px;
+  padding: 0 25px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, #7543a5, #9869bd);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+  box-shadow: 0 8px 20px rgba(117, 67, 165, 0.2);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.care-content a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(117, 67, 165, 0.28);
+}
+
+/* =====================================
+   KLW COMMITMENT LOGO
+===================================== */
+
+.care-section .logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 100%;
+  text-decoration: none;
+}
+
+.care-section .logo-mark {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 58px;
+  height: 44px;
+  padding: 0 5px;
+  border: 1px solid rgba(117, 67, 165, 0.18);
+  border-radius: 13px;
+  background: linear-gradient(135deg, #A477C8, #7543A5);
+  box-shadow: 0 6px 16px rgba(117, 67, 165, 0.18);
+  color: #FFFFFF;
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.care-section .logo-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  gap: 3px;
+  color: #30213e;
+}
+
+.care-section .logo-text strong {
+  color: #30213e;
+  font-size: 14px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.care-section .logo-text small {
+  color: #8758a9;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+/* =====================================
+   TABLET
+===================================== */
+
+@media (max-width: 900px) {
+  .care-section {
+    padding: 85px 5%;
   }
-  
+
   .care-container {
-    width: 100%;
-    max-width: 1200px;
-    margin: 0 auto;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 75px;
+    gap: 40px;
   }
-  
-  /* =====================================
-     CARE IMAGE
-  ===================================== */
-  
-  .care-image {
-    position: relative;
-    min-height: 470px;
-    overflow: hidden;
-    border: 8px solid rgba(255, 255, 255, 0.75);
-    border-radius: 30px;
-    background: #eadff1;
-    box-shadow: 0 24px 60px rgba(65, 35, 90, 0.14);
-  }
-  
+
+  .care-image,
   .care-image img {
-    display: block;
+    min-height: 390px;
+  }
+
+  .care-content h2 {
+    font-size: 36px;
+  }
+
+  .care-content p {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+}
+
+/* =====================================
+   MOBILE
+===================================== */
+
+@media (max-width: 700px) {
+  .care-section {
+    padding: 65px 5%;
+  }
+
+  .care-container {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 29px;
+  }
+
+  .care-image {
+    min-height: 0;
+    height: clamp(220px, 65vw, 290px);
+    border-width: 5px;
+    border-radius: 22px;
+  }
+
+  .care-image img {
     width: 100%;
     height: 100%;
-    min-height: 470px;
-    object-fit: cover;
+    min-height: 0;
   }
-  
-  /* =====================================
-     CARE CONTENT
-  ===================================== */
-  
+
   .care-content {
-    max-width: 530px;
+    max-width: none;
   }
-  
+
   .care-content .section-eyebrow {
-    display: inline-block;
-    margin-bottom: 17px;
-    color: #8758a9;
-    font-size: 11px;
-    font-weight: 800;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-  }
-  
-  .care-content h2 {
-    margin: 0 0 22px;
-    color: #30213e;
-    font-size: clamp(34px, 4vw, 47px);
-    font-weight: 800;
-    line-height: 1.18;
-    letter-spacing: -1px;
-  }
-  
-  .care-content p {
-    margin: 0 0 18px;
-    color: #6e6277;
-    font-size: 15px;
-    line-height: 1.9;
-  }
-  
-  .care-content a {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    min-height: 49px;
-    margin-top: 13px;
-    padding: 0 25px;
-    border-radius: 30px;
-    background: linear-gradient(135deg, #7543a5, #9869bd);
-    color: #fff;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    box-shadow: 0 8px 20px rgba(117, 67, 165, 0.2);
-    transition: transform 0.25s ease, box-shadow 0.25s ease;
-  }
-  
-  .care-content a:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 12px 26px rgba(117, 67, 165, 0.28);
-  }
-  
-  /* =====================================
-     KLW COMMITMENT LOGO
-  ===================================== */
-  
-  .care-section .logo {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    text-decoration: none;
-  }
-  
-  .care-section .logo-mark {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    width: 58px;
-    height: 44px;
-    padding: 0 5px;
-    border: 1px solid rgba(117, 67, 165, 0.18);
-    border-radius: 13px;
-    background: linear-gradient(135deg, #A477C8, #7543A5);
-    box-shadow: 0 6px 16px rgba(117, 67, 165, 0.18);
-    color: #FFFFFF;
-    font-size: 17px;
-    font-weight: 800;
-    letter-spacing: 1px;
-  }
-  
-  .care-section .logo-text {
-    display: flex;
-    flex-direction: column;
-    gap: 3px;
-    color: #30213e;
-  }
-  
-  .care-section .logo-text strong {
-    color: #30213e;
-    font-size: 14px;
-    font-weight: 800;
-    letter-spacing: 1px;
-  }
-  
-  .care-section .logo-text small {
-    color: #8758a9;
+    margin-bottom: 12px;
     font-size: 10px;
-    font-weight: 700;
-    letter-spacing: 3px;
+    letter-spacing: 1.6px;
   }
-  
-  /* =====================================
-     TABLET
-  ===================================== */
-  
-  @media (max-width: 900px) {
-    .care-section {
-      padding: 85px 5%;
-    }
-  
-    .care-container {
-      gap: 40px;
-    }
-  
-    .care-image,
-    .care-image img {
-      min-height: 390px;
-    }
-  
-    .care-content h2 {
-      font-size: 36px;
-    }
-  
-    .care-content p {
-      font-size: 14px;
-    }
+
+  .care-content h2 {
+    margin-bottom: 16px;
+    font-size: clamp(29px, 7vw, 34px);
+    line-height: 1.2;
+    letter-spacing: -.6px;
   }
-  
-  /* =====================================
-     MOBILE
-  ===================================== */
-  
-  @media (max-width: 700px) {
-    .care-section {
-      padding: 70px 6%;
-    }
-  
-    .care-container {
-      grid-template-columns: 1fr;
-      gap: 35px;
-    }
-  
-    .care-image,
-    .care-image img {
-      min-height: 290px;
-    }
-  
-    .care-image {
-      border-width: 6px;
-      border-radius: 24px;
-    }
-  
-    .care-content h2 {
-      font-size: 34px;
-    }
-  
-    .care-content p {
-      font-size: 13px;
-      line-height: 1.85;
-    }
-  
-    .care-section .logo-mark {
-      width: 54px;
-      height: 41px;
-      font-size: 16px;
-    }
-  
-    .care-section .logo-text strong {
-      font-size: 13px;
-    }
+
+  .care-content p {
+    margin-bottom: 14px;
+    font-size: 13px;
+    line-height: 1.75;
   }
-  
-  /* =====================================
-     SMALL PHONES
-  ===================================== */
-  
-  @media (max-width: 380px) {
-    .care-image,
-    .care-image img {
-      min-height: 240px;
-    }
-  
-    .care-content h2 {
-      font-size: 30px;
-    }
-  
-    .care-section .logo-mark {
-      width: 50px;
-      height: 38px;
-      font-size: 15px;
-    }
+
+  .care-content a {
+    min-height: 45px;
+    margin-top: 9px;
+    padding: 0 21px;
+    font-size: 12px;
   }
-  
+
+  .care-section .logo {
+    gap: 10px;
+  }
+
+  .care-section .logo-mark {
+    width: 52px;
+    height: 39px;
+    border-radius: 11px;
+    font-size: 15px;
+  }
+
+  .care-section .logo-text strong {
+    font-size: 12px;
+  }
+
+  .care-section .logo-text small {
+    font-size: 9px;
+    letter-spacing: 2.5px;
+  }
+}
+
+/* =====================================
+   SMALL PHONES
+===================================== */
+
+@media (max-width: 380px) {
+  .care-section {
+    padding: 52px 16px;
+  }
+
+  .care-container {
+    gap: 24px;
+  }
+
+  .care-image {
+    height: 220px;
+    border-width: 4px;
+    border-radius: 18px;
+  }
+
+  .care-content .section-eyebrow {
+    font-size: 9px;
+    letter-spacing: 1.3px;
+  }
+
+  .care-content h2 {
+    font-size: 29px;
+    line-height: 1.2;
+  }
+
+  .care-content p {
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  .care-content a {
+    min-height: 42px;
+    padding: 0 18px;
+    font-size: 11px;
+  }
+
+  .care-section .logo-mark {
+    width: 48px;
+    height: 36px;
+    font-size: 14px;
+  }
+
+  .care-section .logo-text strong {
+    font-size: 11px;
+  }
+
+  .care-section .logo-text small {
+    font-size: 8px;
+    letter-spacing: 2px;
+  }
+}
+
+/* =====================================
+   EXTRA SMALL PHONES
+===================================== */
+
+@media (max-width: 340px) {
+  .care-section {
+    padding: 45px 13px;
+  }
+
+  .care-image {
+    height: 195px;
+  }
+
+  .care-content h2 {
+    font-size: 26px;
+  }
+
+  .care-content p {
+    font-size: 11.5px;
+  }
+}
