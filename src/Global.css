@@ -1,6 +1,7 @@
 
 /* =====================================
    KLW GLOBAL STYLES
+   RESPONSIVE FOUNDATION
 ===================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700&display=swap');
@@ -22,12 +23,15 @@
   --rrrc-header-height: 84px;
   --anniversary-height: 88px;
 
-  --page-gutter: clamp(16px, 4vw, 40px);
+  --page-gutter: clamp(14px, 4vw, 40px);
+  --content-width: 1200px;
 }
 
 /* RESET */
 
-* {
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
@@ -35,10 +39,9 @@
 
 html {
   width: 100%;
-  min-width: 320px;
   scroll-behavior: smooth;
   scroll-padding-top: calc(
-    var(--rrrc-header-height) + var(--anniversary-height)
+    var(--rrrc-header-height) + var(--anniversary-height) + 12px
   );
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -46,7 +49,7 @@ html {
 
 body {
   width: 100%;
-  min-width: 320px;
+  min-width: 0;
   margin: 0;
   background: var(--lavender);
   color: var(--text-dark);
@@ -56,31 +59,55 @@ body {
 }
 
 #root {
-  min-height: 100vh;
   width: 100%;
+  min-width: 0;
+  min-height: 100vh;
   overflow-x: clip;
 }
 
 /* WEBSITE WRAPPER */
 
 .website {
-  min-height: 100vh;
   width: 100%;
+  min-width: 0;
   max-width: 100%;
+  min-height: 100vh;
+
   padding-top: calc(
     var(--rrrc-header-height) + var(--anniversary-height)
   );
-  overflow: clip;
+
+  overflow-x: clip;
   background: var(--lavender);
 }
 
 /* COMMON CONTAINER */
 
 .container {
-  width: min(100% - (var(--page-gutter) * 2), 1200px);
-  max-width: 1200px;
-  margin-inline: auto;
+  width: min(
+    calc(100% - (var(--page-gutter) * 2)),
+    var(--content-width)
+  );
+  max-width: var(--content-width);
   min-width: 0;
+  margin-inline: auto;
+}
+
+/* GENERAL SECTION SAFETY */
+
+section,
+article,
+main,
+footer,
+header,
+.container,
+[class*="container"],
+[class*="grid"],
+[class*="content"],
+[class*="inner"],
+[class*="card"] {
+  min-width: 0;
+  max-width: 100%;
 }
 
 /* TYPOGRAPHY */
@@ -91,11 +118,14 @@ h3,
 h4,
 h5,
 h6 {
+  max-width: 100%;
   font-family: 'DM Sans', sans-serif;
   overflow-wrap: break-word;
+  word-wrap: break-word;
 }
 
 p {
+  max-width: 100%;
   font-size: 15px;
   line-height: 1.8;
   overflow-wrap: break-word;
@@ -103,42 +133,53 @@ p {
 
 a {
   color: inherit;
+  overflow-wrap: break-word;
 }
 
 button,
 input,
 textarea,
 select {
+  max-width: 100%;
   font: inherit;
-  max-width: 100%;
-}
-
-/* IMAGES */
-
-img {
-  display: block;
-  max-width: 100%;
-  height: auto;
-}
-
-/* FLEX AND GRID SAFETY */
-
-.container,
-section,
-article,
-.card,
-[class*="card"],
-[class*="content"],
-[class*="inner"] {
-  min-width: 0;
-}
-
-section {
-  max-width: 100%;
 }
 
 button {
   cursor: pointer;
+}
+
+/* IMAGES AND MEDIA */
+
+img,
+video,
+svg {
+  max-width: 100%;
+}
+
+img {
+  display: block;
+  height: auto;
+}
+
+/* FLEX AND GRID CHILDREN */
+
+.container > *,
+[class*="grid"] > *,
+[class*="inner"] > *,
+[class*="content"] > * {
+  min-width: 0;
+}
+
+/* LONG WORDS AND URLS */
+
+p,
+h1,
+h2,
+h3,
+h4,
+a,
+span {
+  overflow-wrap: break-word;
 }
 
 /* TEXT SELECTION */
@@ -155,6 +196,7 @@ button {
   font-size: 11px;
   font-weight: 800;
   letter-spacing: 2px;
+  line-height: 1.5;
   text-transform: uppercase;
 }
 
@@ -190,11 +232,11 @@ button {
   outline-offset: 3px;
 }
 
-/* TABLET */
+/* TABLETS */
 
 @media (max-width: 900px) {
-  .container {
-    width: calc(100% - 40px);
+  :root {
+    --page-gutter: 24px;
   }
 }
 
@@ -203,7 +245,6 @@ button {
 @media (max-width: 700px) {
   :root {
     --rrrc-header-height: 76px;
-    --anniversary-height: 76px;
     --page-gutter: 18px;
   }
 
@@ -224,7 +265,7 @@ button {
 
   .section-eyebrow {
     font-size: 10px;
-    letter-spacing: 1.5px;
+    letter-spacing: 1.4px;
   }
 }
 
@@ -233,7 +274,6 @@ button {
 @media (max-width: 380px) {
   :root {
     --rrrc-header-height: 70px;
-    --anniversary-height: 76px;
     --page-gutter: 14px;
   }
 
@@ -248,7 +288,7 @@ button {
 
   .section-eyebrow {
     font-size: 10px;
-    letter-spacing: 1.2px;
+    letter-spacing: 1.1px;
   }
 }
 
