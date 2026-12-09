@@ -12,18 +12,17 @@
   --primary: #7543a5;
   --primary-light: #9869bd;
   --primary-dark: #30213e;
+
   --lavender: #f8f3fa;
   --cream: #fffaf5;
   --pink: #f4e5f0;
   --gold: #f5d77e;
+
   --text-dark: #352542;
   --text-muted: #6e6277;
   --white: #ffffff;
 
-  --rrrc-header-height: 84px;
-  --anniversary-height: 88px;
-
-  --page-gutter: clamp(14px, 4vw, 40px);
+  --page-gutter: clamp(16px, 4vw, 40px);
   --content-width: 1200px;
 }
 
@@ -37,11 +36,15 @@
   box-sizing: border-box;
 }
 
+/* PAGE FOUNDATION */
+
 html {
   width: 100%;
   scroll-behavior: smooth;
   scroll-padding-top: calc(
-    var(--rrrc-header-height) + var(--anniversary-height) + 12px
+    var(--rrrc-header-height, 84px) +
+    var(--anniversary-height, 94px) +
+    12px
   );
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
@@ -74,10 +77,10 @@ body {
   min-height: 100vh;
 
   padding-top: calc(
-    var(--rrrc-header-height) + var(--anniversary-height)
+    var(--rrrc-header-height, 84px) +
+    var(--anniversary-height, 94px)
   );
 
-  overflow-x: clip;
   background: var(--lavender);
 }
 
@@ -93,7 +96,7 @@ body {
   margin-inline: auto;
 }
 
-/* GENERAL SECTION SAFETY */
+/* GENERAL LAYOUT SAFETY */
 
 section,
 article,
@@ -107,7 +110,20 @@ header,
 [class*="inner"],
 [class*="card"] {
   min-width: 0;
+}
+
+section {
+  width: 100%;
   max-width: 100%;
+}
+
+/* DIRECT LAYOUT CHILDREN */
+
+.container > *,
+[class*="grid"] > *,
+[class*="inner"] > *,
+[class*="content"] > * {
+  min-width: 0;
 }
 
 /* TYPOGRAPHY */
@@ -159,15 +175,6 @@ svg {
 img {
   display: block;
   height: auto;
-}
-
-/* FLEX AND GRID CHILDREN */
-
-.container > *,
-[class*="grid"] > *,
-[class*="inner"] > *,
-[class*="content"] > * {
-  min-width: 0;
 }
 
 /* LONG WORDS AND URLS */
@@ -244,18 +251,7 @@ span {
 
 @media (max-width: 700px) {
   :root {
-    --rrrc-header-height: 76px;
     --page-gutter: 18px;
-  }
-
-  html {
-    scroll-padding-top: calc(
-      var(--rrrc-header-height) + var(--anniversary-height) + 12px
-    );
-  }
-
-  .container {
-    width: calc(100% - 36px);
   }
 
   p {
@@ -273,12 +269,7 @@ span {
 
 @media (max-width: 380px) {
   :root {
-    --rrrc-header-height: 70px;
     --page-gutter: 14px;
-  }
-
-  .container {
-    width: calc(100% - 28px);
   }
 
   p {
@@ -297,10 +288,6 @@ span {
 @media (max-width: 340px) {
   :root {
     --page-gutter: 12px;
-  }
-
-  .container {
-    width: calc(100% - 24px);
   }
 
   p {
