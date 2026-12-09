@@ -96,6 +96,7 @@ h6 {
 }
 
 p {
+  font-size: 15px;
   line-height: 1.8;
   overflow-wrap: break-word;
 }
@@ -217,20 +218,17 @@ button {
   }
 
   p {
-    line-height: 1.65;
+    font-size: 15px;
+    line-height: 1.75;
   }
 
   .section-eyebrow {
     font-size: 10px;
     letter-spacing: 1.5px;
   }
-
-  img {
-    max-width: 100%;
-  }
 }
 
-/* COMPACT PHONES: 320px–380px */
+/* COMPACT PHONES */
 
 @media (max-width: 380px) {
   :root {
@@ -244,21 +242,17 @@ button {
   }
 
   p {
-    font-size: 13px;
-    line-height: 1.6;
+    font-size: 15px;
+    line-height: 1.75;
   }
 
   .section-eyebrow {
-    font-size: 9px;
+    font-size: 10px;
     letter-spacing: 1.2px;
-  }
-
-  button {
-    max-width: 100%;
   }
 }
 
-/* EXTRA SMALL PHONES: 320px–340px */
+/* EXTRA SMALL PHONES */
 
 @media (max-width: 340px) {
   :root {
@@ -270,11 +264,12 @@ button {
   }
 
   p {
-    font-size: 12px;
+    font-size: 14px;
+    line-height: 1.7;
   }
 
   .section-eyebrow {
-    font-size: 8px;
+    font-size: 9px;
     letter-spacing: 1px;
   }
 }
